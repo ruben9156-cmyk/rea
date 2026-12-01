@@ -31,9 +31,7 @@ const FIXTURE_ROOT = resolve(
     join(REPO_ROOT, "_reference/firmware-integration/generated"),
 );
 
-// ---------------------------------------------------------------------------
 // Prerequisite checks
-// ---------------------------------------------------------------------------
 
 async function checkPrerequisites() {
   if (process.platform !== "linux") {
@@ -73,9 +71,7 @@ async function checkPrerequisites() {
 
 await checkPrerequisites();
 
-// ---------------------------------------------------------------------------
 // Shared state
-// ---------------------------------------------------------------------------
 
 const oracle = JSON.parse(
   await fs.readFile(join(FIXTURE_ROOT, "oracle.json"), "utf8"),
@@ -92,9 +88,7 @@ const mcpClient = new Client({
   version: "1",
 });
 
-// ---------------------------------------------------------------------------
 // Invocation helpers
-// ---------------------------------------------------------------------------
 
 async function runCli(args, env = baseEnv) {
   const { stdout } = await execFileAsync(
@@ -120,9 +114,7 @@ async function callTool(name, args) {
   return result.structuredContent;
 }
 
-// ---------------------------------------------------------------------------
 // Result verifiers
-// ---------------------------------------------------------------------------
 
 function verifyRegions(evidence) {
   assert.equal(evidence.subject.digest.sha256, oracle.sha256);
@@ -180,9 +172,7 @@ const toContentIdentity = (parsed) =>
     size,
   }));
 
-// ---------------------------------------------------------------------------
 // Verification stages
-// ---------------------------------------------------------------------------
 
 async function stageCli() {
   const regionsEvidence = await runCli([
@@ -373,9 +363,7 @@ async function stageGhidra(mcpFiles) {
   );
 }
 
-// ---------------------------------------------------------------------------
 // Entry point
-// ---------------------------------------------------------------------------
 
 let primaryError;
 try {
